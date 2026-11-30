@@ -1,125 +1,131 @@
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INK = '#101010', SHEET = '#f4f4f0', RED = '#e03a1e';
 
-  /* Fig. 2: bifurcation diagram of the logistic map, x -> r x (1 - x) */
-  (function () {
-    var c = document.getElementById('bifurcation');
-    if (!c) return;
-    var ctx = c.getContext('2d'), W = c.width, H = c.height, R0 = 2.8, R1 = 4.0;
-    var out = document.getElementById('readout');
-    ctx.fillStyle = SHEET; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(16,16,16,.55)';
-    for (var px = 0; px < W; px++) {
-      var r = R0 + (R1 - R0) * px / W, x = 0.5, i;
-      for (i = 0; i < 300; i++) x = r * x * (1 - x);
-      for (i = 0; i < 120; i++) { x = r * x * (1 - x); ctx.fillRect(px, H - 10 - x * (H - 20), 1.6, 1.6); }
-    }
-    var base = ctx.getImageData(0, 0, W, H);
-    function label(r) {
-      if (r < 3.0) return 'settles on one value';
-      if (r < 3.449) return 'flips between two values';
-      if (r < 3.5699) return 'doubling: four, eight, sixteen';
-      return 'chaos';
-    }
-    function move(e) {
-      var b = c.getBoundingClientRect();
-      var px = Math.max(0, Math.min(W, (e.clientX - b.left) / b.width * W));
-      var r = R0 + (R1 - R0) * px / W;
-      ctx.putImageData(base, 0, 0);
-      ctx.fillStyle = RED; ctx.fillRect(px - 1.5, 0, 3, H);
-      out.innerHTML = 'r = ' + r.toFixed(2) + ' &nbsp;/&nbsp; ' + label(r);
-    }
-    c.addEventListener('pointermove', move);
-    c.addEventListener('pointerdown', move);
-    c.addEventListener('pointerleave', function () { ctx.putImageData(base, 0, 0); });
-  })();
+  var bar = document.getElementById('bar');
+  function onScroll() { bar.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* Fig. 1: the drop test. A drop balanced on a hill; the sign of a tiny offset decides the side. */
-  (function () {
-    var c = document.getElementById('drop-canvas');
-    if (!c) return;
-    var ctx = c.getContext('2d'), W = c.width, H = c.height, CX = W / 2;
-    var go = document.getElementById('drop-go'), reset = document.getElementById('drop-reset');
-    var rOut = document.getElementById('drop-readout'), tOut = document.getElementById('drop-tally');
-    var left = 0, right = 0, running = false, trail = [];
-    function hill(x) { return H * 0.72 - 210 * Math.exp(-Math.pow(x - CX, 2) / (2 * 150 * 150)); }
-    function scene(drop) {
-      ctx.fillStyle = SHEET; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(16,16,16,.12)'; ctx.lineWidth = 1;
-      for (var g = 40; g < W; g += 40) { ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, H); ctx.stroke(); }
-      for (var h = 40; h < H; h += 40) { ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(W, h); ctx.stroke(); }
-      ctx.beginPath(); ctx.moveTo(0, H);
-      for (var x = 0; x <= W; x += 6) ctx.lineTo(x, hill(x));
-      ctx.lineTo(W, H); ctx.closePath();
-      ctx.fillStyle = INK; ctx.fill();
-      ctx.strokeStyle = RED; ctx.lineWidth = 3; ctx.setLineDash([8, 8]);
-      ctx.beginPath(); ctx.moveTo(CX, 20); ctx.lineTo(CX, hill(CX) - 30); ctx.stroke(); ctx.setLineDash([]);
-      for (var i = 0; i < trail.length; i++) {
-        ctx.fillStyle = 'rgba(224,58,30,' + (i / trail.length * 0.5) + ')';
-        ctx.beginPath(); ctx.arc(trail[i][0], trail[i][1], 6, 0, 7); ctx.fill();
-      }
-      if (drop) {
-        ctx.fillStyle = '#ffe600'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(drop[0], drop[1] - 14, 14, 0, 7); ctx.fill(); ctx.stroke();
-      }
-    }
-    function tally() { tOut.innerHTML = 'left ' + left + ' &nbsp;/&nbsp; right ' + right; }
-    function release() {
-      if (running) return;
-      running = true; go.disabled = true; trail = [];
-      var d = (Math.random() < 0.5 ? -1 : 1) * (0.0001 + Math.random() * 0.0009);
-      rOut.textContent = 'start offset: ' + (d > 0 ? '+' : '') + d.toFixed(6) + ' px';
-      var x = CX + d, v = 0, steps = 0;
-      (function tick() {
-        v += 0.0095 * (x - CX) + 0.0000001 * Math.sign(x - CX);
-        x += v; steps++;
-        if (Math.abs(x - CX) > 130) { v += Math.sign(x - CX) * 0.6; }
-        trail.push([x, hill(x) - 14]); if (trail.length > 40) trail.shift();
-        scene([x, hill(x)]);
-        if (x < 24 || x > W - 24 || steps > 4000) {
-          if (x < CX) left++; else right++;
-          tally(); rOut.textContent += '  /  rolled ' + (x < CX ? 'left' : 'right');
-          running = false; go.disabled = false; return;
-        }
-        requestAnimationFrame(tick);
-      })();
-    }
-    scene([CX, hill(CX)]);
-    go.addEventListener('click', release);
-    reset.addEventListener('click', function () { if (running) return; left = right = 0; trail = []; tally(); rOut.textContent = 'start offset: waiting'; scene([CX, hill(CX)]); });
-  })();
+  /* the front lawn: a striped, mown lawn under an overgrown one you can mow away */
+  var wrap = document.getElementById('lawnwrap'), cut = document.getElementById('cut'), cv = document.getElementById('shag'), mower = document.getElementById('mower');
+  var chip = document.getElementById('chip'), chipText = document.getElementById('chip-text'), chipPct = document.getElementById('chip-pct'), all = document.getElementById('mow-all');
+  var cc = cut.getContext('2d'), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, CELL = 36, cols = 0, rows = 0, seen, seenCount = 0, finished = false, BR = 38;
 
-  /* Fig. 3: ripples */
-  (function () {
-    var c = document.getElementById('ripples');
-    if (!c) return;
-    var ctx = c.getContext('2d'), W = c.width, H = c.height, rings = [], last = 0;
-    function add(x, y) { rings.push({ x: x, y: y, t: 0 }); }
-    function draw() {
-      ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
-      ctx.lineWidth = 3;
-      for (var i = rings.length - 1; i >= 0; i--) {
-        var r = rings[i];
-        for (var k = 0; k < 4; k++) {
-          var rad = r.t - k * 26; if (rad <= 0) continue;
-          var a = Math.max(0, 1 - r.t / 520) * (1 - k * 0.2);
-          ctx.strokeStyle = 'rgba(244,244,240,' + a.toFixed(3) + ')';
-          ctx.beginPath(); ctx.ellipse(r.x, r.y, rad * 1.7, rad * 0.45, 0, 0, 7); ctx.stroke();
-        }
-        if (r.t > 560) rings.splice(i, 1);
+  function rand(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  function drawCut() {
+    /* stripes that run toward a vanishing point, so the lawn reads as a front yard */
+    var vx = W / 2, vy = -H * 0.9, bw = Math.max(90, W / 9), n = Math.ceil(W / bw) + 6;
+    function xAt(k, y) { var bx = vx + k * bw; return vx + (bx - vx) * ((y - vy) / (H - vy)); }
+    cc.setTransform(dpr, 0, 0, dpr, 0, 0); cc.clearRect(0, 0, W, H);
+    for (var k = -n; k < n; k++) {
+      cc.fillStyle = (k & 1) ? '#5f8a47' : '#76a05a';
+      cc.beginPath(); cc.moveTo(xAt(k, 0), 0); cc.lineTo(xAt(k + 1, 0), 0); cc.lineTo(vx + (k + 1) * bw, H); cc.lineTo(vx + k * bw, H); cc.closePath(); cc.fill();
+    }
+    var g = cc.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(206,222,190,.45)'); g.addColorStop(.5, 'rgba(206,222,190,0)'); g.addColorStop(1, 'rgba(20,40,15,.18)');
+    cc.fillStyle = g; cc.fillRect(0, 0, W, H);
+  }
+
+  function drawShag() {
+    var r = rand(11), greens = ['#4d6e3e', '#5f8049', '#3a5a30', '#6d8f55', '#2f4a28', '#587a43'];
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#3f5f35'; ctx.fillRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    var n = Math.floor(W * H / 85);
+    for (var i = 0; i < n; i++) {
+      var x = r() * W, y = r() * H, len = 10 + r() * 20, a = (r() - 0.5) * 0.9;
+      ctx.strokeStyle = r() < 0.05 ? '#b5ad60' : greens[Math.floor(r() * greens.length)];
+      ctx.lineWidth = 1.2 + r() * 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sin(a) * len, y - Math.cos(a) * len); ctx.stroke();
+    }
+    for (var d = 0; d < Math.floor(W / 110); d++) {
+      var dx = r() * W, dy = r() * H;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(dx, dy, 3.6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e3b83a'; ctx.beginPath(); ctx.arc(dx, dy, 1.6, 0, 7); ctx.fill();
+    }
+  }
+
+  function size() {
+    W = wrap.clientWidth; H = wrap.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    BR = W < 700 ? 30 : 38;
+    [cut, cv].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); seen = new Uint8Array(cols * rows); seenCount = 0;
+    drawCut(); drawShag();
+  }
+
+  function mark(x, y) {
+    var cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+    for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) {
+      var a = cx + i, b = cy + j; if (a < 0 || b < 0 || a >= cols || b >= rows) continue;
+      var k = b * cols + a; if (!seen[k]) { seen[k] = 1; seenCount++; }
+    }
+  }
+  function pct() { return Math.min(100, Math.round(seenCount / (cols * rows) * 100)); }
+  function cutLine(x0, y0, x1, y1) {
+    ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = BR * 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    var steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 24));
+    for (var s = 0; s <= steps; s++) mark(x0 + (x1 - x0) * s / steps, y0 + (y1 - y0) * s / steps);
+    var p = pct(); chipPct.textContent = p + '%';
+    if (p >= 88 && !finished) finish(); else if (p > 0 && !finished) chipText.textContent = 'Keep going';
+  }
+  function finish() {
+    if (finished) return; finished = true;
+    cv.classList.add('done'); chip.classList.add('finished');
+    chipText.textContent = 'Neat. That is the standard.'; chipPct.textContent = '100%'; mower.style.opacity = 0;
+  }
+
+  var last = null, demoRunning = false;
+  function pos(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  cv.addEventListener('pointermove', function (e) {
+    if (finished || demoRunning) return;
+    if (e.pointerType !== 'mouse' && !(e.buttons || last)) return;
+    var p = pos(e); if (last) cutLine(last[0], last[1], p[0], p[1]); else cutLine(p[0], p[1], p[0], p[1]); last = p;
+  });
+  cv.addEventListener('pointerdown', function (e) { last = pos(e); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { last = null; }); });
+  all.addEventListener('click', finish);
+
+  function demo() {
+    var y0 = H * 0.2, rowsY = [y0, y0 + BR * 1.7, y0 + BR * 3.4], pts = [];
+    rowsY.forEach(function (y, i) { var xa = i % 2 ? W + 40 : -40, xb = i % 2 ? -40 : W + 40; pts.push([xa, y], [xb, y]); });
+    var seg = 0, t0 = null, speed = 1500, from = pts[0], to = pts[1], prev = null;
+    demoRunning = true; mower.style.opacity = 1;
+    function step(ts) {
+      if (finished) { demoRunning = false; return; }
+      if (t0 === null) t0 = ts;
+      var dist = Math.hypot(to[0] - from[0], to[1] - from[1]), f = Math.min(1, (ts - t0) / 1000 * speed / dist);
+      var x = from[0] + (to[0] - from[0]) * f, y = from[1] + (to[1] - from[1]) * f;
+      if (prev) cutLine(prev[0], prev[1], x, y);
+      prev = [x, y];
+      mower.style.transform = 'translate(' + (x - 36) + 'px,' + (y - 22) + 'px) scaleX(' + (to[0] > from[0] ? 1 : -1) + ')';
+      if (f >= 1) {
+        seg += 2; if (seg >= pts.length - 1) { demoRunning = false; mower.style.opacity = 0; return; }
+        from = pts[seg]; to = pts[seg + 1]; t0 = ts; prev = null;
       }
+      requestAnimationFrame(step);
     }
-    function frame(ts) {
-      if (ts - last > 2400) { add(W * (0.3 + Math.random() * 0.4), H * 0.5); last = ts; }
-      for (var i = 0; i < rings.length; i++) rings[i].t += 3;
-      draw(); requestAnimationFrame(frame);
-    }
-    c.addEventListener('pointerdown', function (e) {
-      var b = c.getBoundingClientRect();
-      add((e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H);
-    });
-    if (reduce) { add(W / 2, H / 2); rings[0].t = 300; draw(); }
-    else requestAnimationFrame(frame);
-  })();
+    requestAnimationFrame(step);
+  }
+
+  size();
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; if (!finished) size(); else { size(); } } });
+  if (reduce) finish(); else setTimeout(demo, 700);
+
+  /* photos: files named img/photo-1.jpg to photo-8.jpg appear in a gallery */
+  var found = [], pending = 8;
+  for (var n = 1; n <= 8; n++) (function (i) {
+    var im = new Image();
+    im.onload = function () { found[i] = im; settle(); };
+    im.onerror = function () { settle(); };
+    im.src = 'img/photo-' + i + '.jpg';
+  })(n);
+  function settle() {
+    if (--pending) return;
+    var list = found.filter(Boolean); if (!list.length) return;
+    var grid = document.getElementById('grid');
+    list.forEach(function (im, i) { im.alt = 'A lawn in the Fernvale area, photo ' + (i + 1); im.loading = 'lazy'; grid.appendChild(im); });
+    document.getElementById('gallery').hidden = false;
+  }
 })();

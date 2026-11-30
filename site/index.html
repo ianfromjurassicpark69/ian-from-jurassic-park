@@ -1,181 +1,186 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Ian from Jurassic Park</title>
-<meta name="description" content="Dr. Ian Malcolm, chaos theorist. A one-page fan file with a water drop you can test yourself.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffe600'/%3E%3Crect x='4' y='11' width='10' height='9' rx='4' fill='%23101010'/%3E%3Crect x='18' y='11' width='10' height='9' rx='4' fill='%23101010'/%3E%3C/svg%3E">
+<title>Local Lawns Fernvale</title>
+<meta name="description" content="Reliable, trustworthy lawn care for Fernvale and the surrounding suburbs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232d2f2e'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24z' fill='%235f8a47'/%3E%3Cpath d='M16 4a12 12 0 0 0-8.5 3.5L21 28.5A12 12 0 0 0 16 4z' fill='%23e3b83a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="bar">
-  <a class="bar-name" href="#top">Ian Malcolm / Subject file</a>
-  <nav>
-    <a href="#man">Notes</a>
-    <a href="#drop">Drop test</a>
-    <a href="#lines">Quotes</a>
-    <a href="#record">Record</a>
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Local Lawns Fernvale, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2d2f2e"/><path d="M20 5a15 15 0 0 1 0 30z" fill="#5f8a47"/><path d="M20 5a15 15 0 0 0-10.6 4.4L26.6 33A15 15 0 0 0 20 5z" fill="#e3b83a"/><path d="M20 5v30" stroke="#2d2f2e" stroke-width="2"/></svg>
+    <span><b>local lawns</b><small>Fernvale and surrounds</small></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#what">What we do</a>
+    <a href="#area">Where we work</a>
+    <a href="#why">Why us</a>
+    <a href="#how">How it works</a>
   </nav>
+  <a class="btn btn-dark" href="https://www.facebook.com/p/Local-Lawns-Fernvale-61596037045117/">Message us</a>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <div class="hero-type">
-      <p class="tag">Dr. Ian Malcolm &nbsp;/&nbsp; Mathematics &nbsp;/&nbsp; Chaos theory</p>
-      <h1><span class="ian">Ian</span><span class="from">from <mark>Jurassic Park</mark></span></h1>
-      <p class="scrawl">the one who said it would go wrong</p>
+  <section class="hero" id="hero">
+    <svg class="scene" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A raised Queenslander house with a tin roof behind a timber fence and a letterbox, with the Brisbane Valley hills beyond.">
+      <defs>
+        <pattern id="boards" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="12" fill="#ebe6d8"/><rect y="10" width="10" height="2" fill="#d4cdb9"/></pattern>
+        <pattern id="tin" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#4d4f4c"/><rect width="5" height="10" fill="#5e605c"/><rect x="9" width="2" height="10" fill="#3c3e3b"/></pattern>
+        <pattern id="tin2" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#62645f"/><rect width="5" height="10" fill="#73756f"/><rect x="9" width="2" height="10" fill="#51534e"/></pattern>
+        <pattern id="lattice" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#c9c1ab"/><rect width="14" height="3" fill="#ece6d4"/><rect width="3" height="14" fill="#ece6d4"/></pattern>
+        <pattern id="slats" width="14" height="50" patternUnits="userSpaceOnUse"><rect width="14" height="50" fill="none"/><rect x="5" width="4" height="50" fill="#f4f1e8"/></pattern>
+        <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0e4"/><stop offset="1" stop-color="#f3eddc"/></linearGradient>
+        <radialGradient id="sung"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="640" fill="url(#skyg)"/>
+      <circle cx="1440" cy="200" r="150" fill="url(#sung)"/><circle cx="1440" cy="200" r="50" fill="#e3b83a"/>
+      <path d="M0 470C200 400 380 430 540 450S880 390 1120 430 1460 400 1600 450V640H0Z" fill="#b4c6bd"/>
+      <path d="M0 520C260 470 480 500 700 490S1180 470 1400 500 1560 490 1600 505V640H0Z" fill="#9cb3a2"/>
+      <g><rect x="222" y="360" width="16" height="270" fill="#cfc7b4"/><path d="M230 440l-50-50M230 410l60-46" stroke="#cfc7b4" stroke-width="9" fill="none"/><ellipse cx="230" cy="330" rx="112" ry="70" fill="#6f8b64"/><ellipse cx="165" cy="382" rx="82" ry="52" fill="#7d9970"/><ellipse cx="305" cy="384" rx="86" ry="52" fill="#648058"/></g>
+      <g><rect x="1488" y="430" width="12" height="200" fill="#cfc7b4"/><ellipse cx="1494" cy="410" rx="84" ry="52" fill="#6f8b64"/><ellipse cx="1448" cy="446" rx="60" ry="40" fill="#7d9970"/><ellipse cx="1546" cy="446" rx="62" ry="40" fill="#648058"/></g>
+      <rect x="800" y="512" width="500" height="118" fill="url(#lattice)"/>
+      <g fill="#8d8b80"><rect x="806" y="500" width="14" height="130"/><rect x="886" y="500" width="14" height="130"/><rect x="966" y="500" width="14" height="130"/><rect x="1196" y="500" width="14" height="130"/><rect x="1276" y="500" width="14" height="130"/></g>
+      <polygon points="1070,500 1150,500 1190,630 1030,630" fill="#dcd5c0"/><g stroke="#bfb79f" stroke-width="3"><path d="M1062 530h96M1052 560h116M1042 590h136"/></g>
+      <rect x="800" y="370" width="500" height="132" fill="url(#boards)"/>
+      <g><rect x="838" y="396" width="64" height="76" fill="#86a0ab" stroke="#fff" stroke-width="6"/><rect x="958" y="396" width="64" height="76" fill="#86a0ab" stroke="#fff" stroke-width="6"/><rect x="1078" y="396" width="64" height="76" fill="#86a0ab" stroke="#fff" stroke-width="6"/><rect x="1198" y="396" width="64" height="76" fill="#86a0ab" stroke="#fff" stroke-width="6"/>
+      <path d="M870 396v76M990 396v76M1110 396v76M1230 396v76M838 434h64M958 434h64M1078 434h64M1198 434h64" stroke="#fff" stroke-width="4"/>
+      <g fill="#8aa07b"><rect x="818" y="396" width="14" height="76"/><rect x="908" y="396" width="14" height="76"/><rect x="938" y="396" width="14" height="76"/><rect x="1028" y="396" width="14" height="76"/><rect x="1058" y="396" width="14" height="76"/><rect x="1148" y="396" width="14" height="76"/><rect x="1178" y="396" width="14" height="76"/><rect x="1268" y="396" width="14" height="76"/></g></g>
+      <polygon points="780,372 1320,372 1252,250 848,250" fill="url(#tin)"/><polygon points="780,372 1320,372 1318,382 782,382" fill="#2f312f"/>
+      <rect x="1170" y="196" width="34" height="62" fill="#93503f"/><rect x="1164" y="190" width="46" height="9" fill="#6e3a2e"/>
+      <polygon points="768,384 1332,384 1366,420 734,420" fill="url(#tin2)"/><polygon points="734,420 1366,420 1366,426 734,426" fill="#3b3d3a"/>
+      <g fill="#f4f1e8"><rect x="742" y="426" width="10" height="76"/><rect x="897" y="426" width="10" height="76"/><rect x="1052" y="426" width="10" height="76"/><rect x="1207" y="426" width="10" height="76"/><rect x="1348" y="426" width="10" height="76"/></g>
+      <rect x="742" y="470" width="616" height="30" fill="url(#slats)"/><rect x="742" y="466" width="616" height="6" fill="#f4f1e8"/>
+      <g fill="#c9bfa4"><rect x="0" y="598" width="1600" height="8"/><rect x="0" y="618" width="1600" height="8"/></g>
+      <g fill="#b8aa92"><rect x="10" y="580" width="14" height="60"/><rect x="74" y="580" width="14" height="60"/><rect x="138" y="580" width="14" height="60"/><rect x="202" y="580" width="14" height="60"/><rect x="266" y="580" width="14" height="60"/><rect x="330" y="580" width="14" height="60"/><rect x="394" y="580" width="14" height="60"/><rect x="458" y="580" width="14" height="60"/><rect x="522" y="580" width="14" height="60"/><rect x="586" y="580" width="14" height="60"/><rect x="650" y="580" width="14" height="60"/><rect x="714" y="580" width="14" height="60"/><rect x="778" y="580" width="14" height="60"/><rect x="842" y="580" width="14" height="60"/><rect x="906" y="580" width="14" height="60"/><rect x="970" y="580" width="14" height="60"/><rect x="1034" y="580" width="14" height="60"/><rect x="1098" y="580" width="14" height="60"/><rect x="1162" y="580" width="14" height="60"/><rect x="1226" y="580" width="14" height="60"/><rect x="1290" y="580" width="14" height="60"/><rect x="1354" y="580" width="14" height="60"/><rect x="1418" y="580" width="14" height="60"/><rect x="1482" y="580" width="14" height="60"/><rect x="1546" y="580" width="14" height="60"/></g>
+      <g><rect x="700" y="540" width="12" height="100" fill="#6f6553"/><path d="M672 548v-26a34 26 0 0 1 68 0v26z" fill="#2d2f2e"/><rect x="740" y="506" width="4" height="26" fill="#7a2d27"/><rect x="742" y="504" width="16" height="10" fill="#a83a31"/><rect x="686" y="522" width="40" height="14" fill="#e8e4d6"/></g>
+    </svg>
+
+    <div class="intro">
+      <p class="eyebrow">Fernvale and the surrounding suburbs</p>
+      <h1>Lawns around Fernvale, properly kept.</h1>
+      <p class="sub">Local Lawns is a reliable, trustworthy lawn care service for Fernvale and the suburbs around it.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="https://www.facebook.com/p/Local-Lawns-Fernvale-61596037045117/">Message us on Facebook</a>
+        <a class="btn btn-ghost" href="#what">See what we do</a>
+      </div>
     </div>
 
-    <figure class="portrait">
-      <svg viewBox="0 0 400 500" role="img" aria-label="Screenprint style illustration of a man in black with tinted glasses and untidy hair">
-        <defs>
-          <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#101010"/></pattern>
-          <clipPath id="headclip"><ellipse cx="200" cy="235" rx="86" ry="108"/></clipPath>
-        </defs>
-        <rect width="400" height="500" fill="#ffe600"/>
-        <circle cx="200" cy="235" r="172" fill="#e03a1e"/>
-        <path d="M0 500V440C30 395 110 372 200 372s170 23 200 68V500Z" fill="#101010"/>
-        <path d="M150 372L200 474L250 372Q200 394 150 372Z" fill="#efe6d6" stroke="#101010" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M165 318h70v66c-20 16-50 16-70 0Z" fill="#efe6d6" stroke="#101010" stroke-width="5" stroke-linejoin="round"/>
-        <ellipse cx="114" cy="242" rx="12" ry="22" fill="#efe6d6" stroke="#101010" stroke-width="5"/>
-        <ellipse cx="286" cy="242" rx="12" ry="22" fill="#efe6d6" stroke="#101010" stroke-width="5"/>
-        <ellipse cx="200" cy="235" rx="86" ry="108" fill="#efe6d6" stroke="#101010" stroke-width="5"/>
-        <g clip-path="url(#headclip)">
-          <path d="M218 120C292 140 300 300 218 345L330 345L330 120Z" fill="url(#dots)" opacity=".55"/>
-          <rect x="120" y="306" width="160" height="50" fill="url(#dots)" opacity=".35"/>
-        </g>
-        <path d="M120 118L96 84l36 12 8-32 24 24 18-32 20 28 26-26 8 32 32-8-16 30Z" fill="#101010"/>
-        <path d="M108 216C92 130 140 84 205 86C268 84 312 130 294 216C288 176 270 152 240 142C215 162 160 152 128 170C118 182 112 198 108 216Z" fill="#101010"/>
-        <path d="M108 214C98 262 102 292 120 314L130 250Z" fill="#101010"/>
-        <path d="M292 214C302 262 298 292 280 314L270 250Z" fill="#101010"/>
-        <rect x="122" y="218" width="68" height="52" rx="22" fill="#101010"/>
-        <rect x="210" y="218" width="68" height="52" rx="22" fill="#101010"/>
-        <path d="M190 234Q200 224 210 234" fill="none" stroke="#101010" stroke-width="7"/>
-        <path d="M122 232L106 226M278 232L294 226" stroke="#101010" stroke-width="6" stroke-linecap="round"/>
-        <path d="M136 246l18-14M224 246l18-14" stroke="#ffe600" stroke-width="5" stroke-linecap="round"/>
-        <path d="M197 268c-7 20-9 32 0 40h12" fill="none" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M168 326Q198 342 234 318" fill="none" stroke="#101010" stroke-width="5" stroke-linecap="round"/>
+    <div class="lawnwrap" id="lawnwrap">
+      <canvas id="cut" aria-hidden="true"></canvas>
+      <canvas id="shag" aria-hidden="true"></canvas>
+      <svg id="mower" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="16" width="38" height="20" rx="5" fill="#2d2f2e"/><rect x="8" y="10" width="24" height="9" rx="3" fill="#a83a31"/><circle cx="12" cy="38" r="6" fill="#1b1c1b"/><circle cx="32" cy="38" r="6" fill="#1b1c1b"/><path d="M40 20l18-14" stroke="#1b1c1b" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="chip" id="chip" role="status"><span id="chip-text">Drag across the lawn to mow it</span><b id="chip-pct">0%</b><button type="button" id="mow-all">Mow it all</button></div>
+    </div>
+  </section>
+
+  <div class="tin" aria-hidden="true"></div>
+
+  <section id="what" class="block">
+    <div class="head"><p class="lead">What we do</p><h2>Four jobs, all done properly.</h2></div>
+    <svg class="defs-only" width="0" height="0" aria-hidden="true"><defs>
+      <pattern id="p-stripes" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#5f8a47"/><rect width="8" height="16" fill="#76a05a"/></pattern>
+      <pattern id="p-edge" width="72" height="36" patternUnits="userSpaceOnUse"><rect width="72" height="36" fill="#ece9de"/><rect x="5" y="5" width="62" height="26" fill="#5f8a47"/><rect x="5" y="5" width="31" height="26" fill="#76a05a"/></pattern>
+      <pattern id="p-chequer" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#5f8a47"/><rect width="12" height="12" fill="#76a05a"/><rect x="12" y="12" width="12" height="12" fill="#76a05a"/></pattern>
+      <pattern id="p-diamond" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#5f8a47"/><rect width="10" height="10" fill="#76a05a"/><rect x="10" y="10" width="10" height="10" fill="#76a05a"/></pattern>
+    </defs></svg>
+    <ul class="boxes">
+      <li><svg viewBox="0 0 180 230" aria-hidden="true"><rect x="82" y="120" width="16" height="110" fill="#8b7f69"/><rect x="82" y="120" width="5" height="110" fill="#a79a82"/>
+<g class="flag"><rect x="144" y="82" width="6" height="50" rx="2" fill="#7a2d27"/><rect x="146" y="80" width="26" height="18" rx="2" fill="#a83a31"/></g>
+<path d="M26 130V92a64 52 0 0 1 128 0V130Z" fill="#2f6b4a"/><path d="M26 130V92a64 52 0 0 1 128 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+<rect x="26" y="126" width="128" height="8" rx="3" fill="#000" fill-opacity=".2"/>
+<rect x="54" y="84" width="72" height="36" rx="4" fill="url(#p-stripes)" stroke="#fff" stroke-width="3"/><circle cx="144" cy="106" r="4" fill="#e3b83a"/></svg><h3>Mowing</h3><p>A clean, even cut, finished in neat stripes.</p></li>
+      <li><svg viewBox="0 0 180 230" aria-hidden="true"><rect x="82" y="120" width="16" height="110" fill="#8b7f69"/><rect x="82" y="120" width="5" height="110" fill="#a79a82"/>
+<g class="flag"><rect x="144" y="82" width="6" height="50" rx="2" fill="#7a2d27"/><rect x="146" y="80" width="26" height="18" rx="2" fill="#a83a31"/></g>
+<path d="M26 130V92a64 52 0 0 1 128 0V130Z" fill="#4b4d4a"/><path d="M26 130V92a64 52 0 0 1 128 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+<rect x="26" y="126" width="128" height="8" rx="3" fill="#000" fill-opacity=".2"/>
+<rect x="54" y="84" width="72" height="36" rx="4" fill="url(#p-edge)" stroke="#fff" stroke-width="3"/><circle cx="144" cy="106" r="4" fill="#e3b83a"/></svg><h3>Edging and trimming</h3><p>Crisp borders along paths, garden beds and fences.</p></li>
+      <li><svg viewBox="0 0 180 230" aria-hidden="true"><rect x="82" y="120" width="16" height="110" fill="#8b7f69"/><rect x="82" y="120" width="5" height="110" fill="#a79a82"/>
+<g class="flag"><rect x="144" y="82" width="6" height="50" rx="2" fill="#7a2d27"/><rect x="146" y="80" width="26" height="18" rx="2" fill="#a83a31"/></g>
+<path d="M26 130V92a64 52 0 0 1 128 0V130Z" fill="#8a7f66"/><path d="M26 130V92a64 52 0 0 1 128 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+<rect x="26" y="126" width="128" height="8" rx="3" fill="#000" fill-opacity=".2"/>
+<rect x="54" y="84" width="72" height="36" rx="4" fill="url(#p-chequer)" stroke="#fff" stroke-width="3"/><circle cx="144" cy="106" r="4" fill="#e3b83a"/></svg><h3>Regular visits</h3><p>A rhythm that suits your lawn and your calendar, kept up week after week.</p></li>
+      <li><svg viewBox="0 0 180 230" aria-hidden="true"><rect x="82" y="120" width="16" height="110" fill="#8b7f69"/><rect x="82" y="120" width="5" height="110" fill="#a79a82"/>
+<g class="flag"><rect x="144" y="82" width="6" height="50" rx="2" fill="#7a2d27"/><rect x="146" y="80" width="26" height="18" rx="2" fill="#a83a31"/></g>
+<path d="M26 130V92a64 52 0 0 1 128 0V130Z" fill="#7c8f93"/><path d="M26 130V92a64 52 0 0 1 128 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+<rect x="26" y="126" width="128" height="8" rx="3" fill="#000" fill-opacity=".2"/>
+<rect x="54" y="84" width="72" height="36" rx="4" fill="url(#p-diamond)" stroke="#fff" stroke-width="3"/><circle cx="144" cy="106" r="4" fill="#e3b83a"/></svg><h3>One-off tidy-ups</h3><p>For an overgrown lawn, a long wet spell, or a place that needs to look its best.</p></li>
+    </ul>
+    <div class="verge" aria-hidden="true"></div>
+  </section>
+
+  <section id="area" class="area">
+    <div class="area-in">
+      <svg class="rings" viewBox="0 0 520 520" role="img" aria-label="Concentric mowing rings: Fernvale in the centre, the surrounding suburbs around it">
+        <defs><path id="arc" d="M260 260m-222 0a222 222 0 1 1 444 0"/></defs>
+        <circle cx="260" cy="260" r="250" fill="#5f8a47"/><circle cx="260" cy="260" r="210" fill="#76a05a"/><circle cx="260" cy="260" r="170" fill="#5f8a47"/><circle cx="260" cy="260" r="130" fill="#76a05a"/><circle cx="260" cy="260" r="90" fill="#5f8a47"/>
+        <g stroke="#ece9de" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"><path d="M10 260H510"/><path d="M260 10V510"/></g>
+        <text class="arc-t"><textPath href="#arc" startOffset="50%" text-anchor="middle">and the surrounding suburbs</textPath></text>
+        <circle cx="260" cy="260" r="62" fill="#e3b83a" stroke="#2d2f2e" stroke-width="5"/>
+        <text x="260" y="268" text-anchor="middle" class="mid-t">Fernvale</text>
       </svg>
-      <figcaption>Plate 1. Black on black on black.</figcaption>
-    </figure>
-
-    <p class="sticker" aria-hidden="true">Warned<br>everyone</p>
-  </section>
-
-  <section id="man" class="sheet">
-    <h2><span>Notes</span> on the man</h2>
-    <div class="two">
-      <div class="prose">
-        <p class="lead">Ian Malcolm is a mathematician who specialises in chaos theory. John Hammond invited him to look over a dinosaur park. He spent the weekend explaining why it would fail. It failed.</p>
-        <p>Michael Crichton wrote him into the 1990 novel <i>Jurassic Park</i>. Jeff Goldblum played him in the 1993 film and supplied the black shirt, the open collar and the habit of leaning on furniture.</p>
-        <p>He is the one character in the series whose whole job is to be right in advance.</p>
-      </div>
-      <dl class="file">
-        <div><dt>Name</dt><dd>Dr. Ian Malcolm</dd></div>
-        <div><dt>Field</dt><dd>Mathematics, chaos theory</dd></div>
-        <div><dt>Created by</dt><dd>Michael Crichton</dd></div>
-        <div><dt>Played by</dt><dd>Jeff Goldblum</dd></div>
-        <div><dt>Dress code</dt><dd>Black</dd></div>
-        <div><dt>Known for</dt><dd>Being correct, loudly</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="drop" class="sheet">
-    <h2><span>Fig. 1</span> The drop test</h2>
-    <div class="two">
-      <div class="prose">
-        <p>In the film, Ian puts a drop of water on the back of a hand and asks which way it will roll. He does it again. This time it goes the other way. Same hand, same water, a hair of difference at the start.</p>
-        <p>Try it. Every drop starts off centre by a different tiny amount, too small to see. Run enough of them and the tally stops looking fair.</p>
-        <div class="controls">
-          <button id="drop-go" type="button">Release a drop</button>
-          <button id="drop-reset" type="button" class="ghost">Clear tally</button>
-        </div>
-        <p class="readout" id="drop-readout">start offset: waiting</p>
-        <p class="readout" id="drop-tally">left 0 &nbsp;/&nbsp; right 0</p>
-      </div>
-      <figure class="sheet-fig">
-        <canvas id="drop-canvas" width="900" height="560" role="img" aria-label="A water drop balanced on top of a hill, rolling left or right"></canvas>
-        <figcaption>The hand, seen from the side. The drop sits on the knuckle.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="chaos" class="sheet">
-    <h2><span>Fig. 2</span> Order, then not</h2>
-    <div class="two flip">
-      <figure class="sheet-fig">
-        <canvas id="bifurcation" width="900" height="560" role="img" aria-label="Bifurcation diagram of the logistic map"></canvas>
-        <figcaption>One equation, one dial. Drag across it.</figcaption>
-      </figure>
-      <div class="prose">
-        <p>Chaos theory studies systems where small changes at the start produce very different endings. Weather works this way. So does a park built on the assumption that nothing will go wrong.</p>
-        <p>The picture is the logistic map. The dial <i>r</i> sets how hard the system is pushed. At low settings it settles on one value. Push harder and it splits in two, then four, then it stops repeating at all.</p>
-        <p class="readout" id="readout">r = 2.80 &nbsp;/&nbsp; settles on one value</p>
+      <div class="area-copy">
+        <p class="lead">Where we work</p>
+        <h2>Fernvale, and the suburbs around it.</h2>
+        <p class="lede">We keep our rounds close to home, so we are never driving across half the region to get to your lawn.</p>
+        <p class="lede">Not sure whether we reach your street? Send us a message and ask.</p>
+        <a class="btn btn-dark" href="https://www.facebook.com/p/Local-Lawns-Fernvale-61596037045117/">Ask us on Facebook</a>
       </div>
     </div>
   </section>
 
-  <section class="amber-band">
-    <figure class="amber">
-      <svg viewBox="0 0 300 300" role="img" aria-label="A mosquito preserved in a piece of amber">
-        <path d="M150 20C230 20 280 80 270 160C262 230 210 282 140 276C70 270 24 220 30 150C36 80 80 20 150 20Z" fill="#e8861e" stroke="#101010" stroke-width="6"/>
-        <path d="M70 90C90 56 124 44 150 44" fill="none" stroke="#ffe9a8" stroke-width="8" stroke-linecap="round"/>
-        <g stroke="#101010" stroke-linecap="round" fill="none">
-          <path d="M104 142L66 126" stroke-width="3"/>
-          <path d="M120 158l-14 34-8 18M130 164l-4 36-6 22M142 166l8 34 2 22M120 150l-26-16-18 2" stroke-width="2.5"/>
-        </g>
-        <ellipse cx="152" cy="168" rx="34" ry="10" transform="rotate(-18 152 168)" fill="#101010"/>
-        <circle cx="122" cy="152" r="12" fill="#101010"/>
-        <circle cx="103" cy="143" r="7" fill="#101010"/>
-        <ellipse cx="146" cy="128" rx="44" ry="9" transform="rotate(-48 146 128)" fill="#fff6d6" fill-opacity=".6" stroke="#101010" stroke-width="2"/>
-        <ellipse cx="160" cy="132" rx="40" ry="8" transform="rotate(-24 160 132)" fill="#fff6d6" fill-opacity=".6" stroke="#101010" stroke-width="2"/>
-      </svg>
-      <figcaption>Plate 2. Where it started.</figcaption>
-    </figure>
-    <div class="amber-copy">
-      <p class="scrawl">they were so busy asking if they could</p>
-      <p class="amber-big">Life finds a way. So does a very old mosquito.</p>
-    </div>
-  </section>
-
-  <section id="lines" class="sheet">
-    <h2><span>Quotes</span> on the record</h2>
-    <ul class="quotes">
-      <li><blockquote><mark>Life, uh, finds a way.</mark></blockquote></li>
-      <li><blockquote>Your scientists were so preoccupied with whether or not they <mark>could</mark>, they didn't stop to think if they <mark>should</mark>.</blockquote></li>
-      <li><blockquote>God creates dinosaurs. God destroys dinosaurs. God creates man. Man destroys God. <mark>Man creates dinosaurs.</mark></blockquote></li>
-      <li><blockquote>Boy, do I hate being right <mark>all the time.</mark></blockquote><cite>The Lost World: Jurassic Park</cite></li>
+  <section id="why" class="block">
+    <div class="head"><p class="lead">Why Local Lawns</p><h2>Three ribbons we aim to earn every visit.</h2></div>
+    <ul class="ribbons">
+      <li class="r1"><svg viewBox="0 0 160 230" aria-hidden="true"><path d="M58 120 L34 214 L58 200 L74 222 L86 130Z" fill="#3f6a35"/><path d="M102 120 L126 214 L102 200 L86 222 L74 130Z" fill="#3f6a35" opacity=".85"/><polygon points="80.0,18.0 89.4,26.8 101.2,21.7 107.0,33.2 119.9,32.5 121.4,45.3 133.7,49.0 130.7,61.5 141.1,69.2 134.0,80.0 141.1,90.8 130.7,98.5 133.7,111.0 121.4,114.7 119.9,127.5 107.0,126.8 101.2,138.3 89.4,133.2 80.0,142.0 70.6,133.2 58.8,138.3 53.0,126.8 40.1,127.5 38.6,114.7 26.3,111.0 29.3,98.5 18.9,90.8 26.0,80.0 18.9,69.2 29.3,61.5 26.3,49.0 38.6,45.3 40.1,32.5 53.0,33.2 58.8,21.7 70.6,26.8" fill="#5f8a47"/><circle cx="80" cy="80" r="44" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><circle cx="80" cy="80" r="36" fill="#fff" fill-opacity=".14"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="80" cy="80" r="22"/><path d="M80 66v15l10 7"/></g></svg><h3>Reliable</h3><p>We keep to the schedule we agree with you, week in, week out.</p></li>
+      <li class="r2"><svg viewBox="0 0 160 230" aria-hidden="true"><path d="M58 120 L34 214 L58 200 L74 222 L86 130Z" fill="#232523"/><path d="M102 120 L126 214 L102 200 L86 222 L74 130Z" fill="#232523" opacity=".85"/><polygon points="80.0,18.0 89.4,26.8 101.2,21.7 107.0,33.2 119.9,32.5 121.4,45.3 133.7,49.0 130.7,61.5 141.1,69.2 134.0,80.0 141.1,90.8 130.7,98.5 133.7,111.0 121.4,114.7 119.9,127.5 107.0,126.8 101.2,138.3 89.4,133.2 80.0,142.0 70.6,133.2 58.8,138.3 53.0,126.8 40.1,127.5 38.6,114.7 26.3,111.0 29.3,98.5 18.9,90.8 26.0,80.0 18.9,69.2 29.3,61.5 26.3,49.0 38.6,45.3 40.1,32.5 53.0,33.2 58.8,21.7 70.6,26.8" fill="#3b3d3b"/><circle cx="80" cy="80" r="44" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><circle cx="80" cy="80" r="36" fill="#fff" fill-opacity=".14"/><path d="M64 82l12 12 22-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Trustworthy</h3><p>Straight advice, fair dealing, and a lawn left tidier than we found it.</p></li>
+      <li class="r3"><svg viewBox="0 0 160 230" aria-hidden="true"><path d="M58 120 L34 214 L58 200 L74 222 L86 130Z" fill="#9d7415"/><path d="M102 120 L126 214 L102 200 L86 222 L74 130Z" fill="#9d7415" opacity=".85"/><polygon points="80.0,18.0 89.4,26.8 101.2,21.7 107.0,33.2 119.9,32.5 121.4,45.3 133.7,49.0 130.7,61.5 141.1,69.2 134.0,80.0 141.1,90.8 130.7,98.5 133.7,111.0 121.4,114.7 119.9,127.5 107.0,126.8 101.2,138.3 89.4,133.2 80.0,142.0 70.6,133.2 58.8,138.3 53.0,126.8 40.1,127.5 38.6,114.7 26.3,111.0 29.3,98.5 18.9,90.8 26.0,80.0 18.9,69.2 29.3,61.5 26.3,49.0 38.6,45.3 40.1,32.5 53.0,33.2 58.8,21.7 70.6,26.8" fill="#c99a24"/><circle cx="80" cy="80" r="44" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><circle cx="80" cy="80" r="36" fill="#fff" fill-opacity=".14"/><path d="M80 108C64 90 58 80 58 72a22 22 0 0 1 44 0c0 8-6 18-22 36z" fill="#fff"/><circle cx="80" cy="72" r="8" fill="#c99a24"/></svg><h3>Local</h3><p>Fernvale is home ground, so the area is not new to us.</p></li>
     </ul>
   </section>
 
-  <section class="ripple-band">
-    <canvas id="ripples" width="1200" height="260" role="img" aria-label="Concentric ripples spreading across water"></canvas>
-    <p class="scrawl">Fig. 3. Something large is approaching. (Click the water.)</p>
+  <section id="how" class="how">
+    <div class="how-in">
+      <div class="head"><p class="lead">How it works</p><h2>Three steps, no fuss.</h2></div>
+      <div class="docket" role="img" aria-label="A job docket with three steps: say hello, we take a look, we keep it neat.">
+        <div class="dk-top"><b>Job docket</b><span>No. 0001</span></div>
+        <div class="dk-line"><label>Customer</label><i>You</i></div>
+        <div class="dk-line"><label>Address</label><i>Your place, Fernvale</i></div>
+        <ol class="dk-steps">
+          <li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="3" fill="none" stroke="#2d2f2e" stroke-width="3"/><path d="M9 19l7 7 13-16" fill="none" stroke="#1f4f9a" stroke-width="4" stroke-linecap="round" class="pen"/></svg><div><h3>Say hello</h3><p>Send us a message on Facebook. Phone and email are on their way.</p></div></li>
+          <li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="3" fill="none" stroke="#2d2f2e" stroke-width="3"/><path d="M9 19l7 7 13-16" fill="none" stroke="#1f4f9a" stroke-width="4" stroke-linecap="round" class="pen p2"/></svg><div><h3>We take a look</h3><p>We see the lawn and agree what it needs.</p></div></li>
+          <li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="3" fill="none" stroke="#2d2f2e" stroke-width="3"/><path d="M9 19l7 7 13-16" fill="none" stroke="#1f4f9a" stroke-width="4" stroke-linecap="round" class="pen p3"/></svg><div><h3>We keep it neat</h3><p>Regular visits, on the days we agree.</p></div></li>
+        </ol>
+        <div class="dk-sign"><label>Signed</label><i>Local Lawns</i></div>
+        <div class="dk-copy">Customer copy</div>
+      </div>
+    </div>
   </section>
 
-  <section id="record" class="sheet">
-    <h2><span>Record</span> of appearances</h2>
-    <ol class="record">
-      <li><b>1990</b><span>Debuts in Michael Crichton's novel <i>Jurassic Park</i>.</span></li>
-      <li><b>1993</b><span><i>Jurassic Park</i>. Warns everyone. Gets a broken leg for it.</span></li>
-      <li><b>1995</b><span>Returns in the novel <i>The Lost World</i>.</span></li>
-      <li><b>1997</b><span><i>The Lost World: Jurassic Park</i>. Goes back to the island to fetch his girlfriend.</span></li>
-      <li><b>2022</b><span><i>Jurassic World Dominion</i>. Older, still correct.</span></li>
-    </ol>
+  <section id="gallery" class="block gallery" hidden>
+    <div class="head"><p class="lead">Around Fernvale</p><h2>Lawns we have looked after.</h2></div>
+    <div class="grid" id="grid"></div>
   </section>
 
+  <section id="find" class="find">
+    <div class="find-in">
+      <h2>Say g'day.</h2>
+      <p>For now, the quickest way to reach Local Lawns is Facebook. Phone and email are coming soon.</p>
+      <a class="btn btn-light" href="https://www.facebook.com/p/Local-Lawns-Fernvale-61596037045117/">Message us on Facebook</a>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <p>An unofficial fan page. Ian Malcolm and Jurassic Park belong to the estate of Michael Crichton, Universal Pictures and Amblin Entertainment. No affiliation. All artwork on this page was drawn for it. No film stills are used.</p>
+<footer class="foot">
+  <p><b>Local Lawns (Fernvale)</b>. Servicing Fernvale and the surrounding suburbs.</p>
+  <p class="small">Website preview.</p>
 </footer>
 
 <script src="script.js"></script>
