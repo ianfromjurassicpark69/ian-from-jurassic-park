@@ -28,26 +28,29 @@ h2{font-size:clamp(34px,4.8vw,70px);line-height:1.02;max-width:17ch}
 .bar.solid{background:rgba(236,235,227,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ink)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo svg{width:42px;height:42px;flex:none}
-.logo span{display:flex;flex-direction:column;line-height:1}
+.logo span{display:flex;flex-direction:column;line-height:1;color:#fff;transition:color .3s}
+.bar.solid .logo span{color:var(--ink)}
 .logo b{font:800 24px/1 var(--display);font-stretch:125%;letter-spacing:-.03em}
-.logo small{font:600 12px/1 var(--body);margin-top:5px;color:var(--mute)}
+.logo small{font:600 12px/1 var(--body);margin-top:5px;color:#dbe8cf}
+.bar.solid .logo small{color:var(--mute)}
 .bar nav{display:flex;gap:clamp(14px,2.6vw,34px)}
-.bar nav a{font:600 15px var(--body);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a{font:600 15px var(--body);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;color:#fff;transition:color .3s}
+.bar.solid nav a{color:var(--ink)}
 .bar nav a:hover{border-color:var(--wattle)}
 
-/* hero: a street-front, and a lawn to mow */
-.hero{position:relative;height:clamp(700px,100svh,960px);overflow:hidden;background:#f3eddc}
-.scene{position:absolute;left:0;top:0;width:100%;height:63%}
-.intro{position:absolute;z-index:3;left:var(--gutter);top:clamp(88px,13vh,130px);width:min(600px,calc(100% - 2*var(--gutter)))}
-.eyebrow{font:700 16px var(--body);color:#3f6a35;margin-bottom:14px}
-.intro h1{font-size:clamp(36px,4.5vw,64px);line-height:1;margin-bottom:16px;letter-spacing:-.03em;font-stretch:108%;max-width:11em}
-.sub{font-size:clamp(16px,1.3vw,18px);color:#454a45;margin-bottom:20px;max-width:42ch;line-height:1.5}
-.lawnwrap{position:absolute;left:0;right:0;bottom:0;height:37%;border-top:3px solid var(--ink)}
+/* hero: a lawn to mow */
+.hero{position:relative;height:clamp(660px,100svh,920px);overflow:hidden;background:#3f5f35}
+.lawnwrap{position:absolute;inset:0}
 .lawnwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 #shag{cursor:crosshair;touch-action:pan-y;transition:opacity 1s}
 #shag.done{opacity:0;pointer-events:none}
-#mower{position:absolute;z-index:2;width:72px;left:0;top:0;opacity:0;pointer-events:none;will-change:transform}
-.chip{position:absolute;z-index:3;left:var(--gutter);bottom:20px;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:9px 10px 9px 18px;border-radius:999px;font:600 15px var(--body);box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+#mower{position:absolute;z-index:2;width:92px;left:0;top:0;opacity:0;pointer-events:none;will-change:transform}
+.sign{position:absolute;z-index:3;left:var(--gutter);bottom:clamp(28px,6vh,72px);width:min(600px,calc(100% - 2*var(--gutter)));background:var(--paper);padding:clamp(22px,3vw,38px);border-radius:12px;box-shadow:0 30px 60px -26px rgba(10,30,10,.65);pointer-events:none}
+.sign a{pointer-events:auto}
+.eyebrow{font:700 16px var(--body);color:#3f6a35;margin-bottom:12px}
+.sign h1{font-size:clamp(34px,4.2vw,60px);line-height:1;margin-bottom:16px;letter-spacing:-.03em;font-stretch:108%}
+.sub{font-size:clamp(16px,1.3vw,18px);color:#454a45;margin-bottom:20px;max-width:42ch;line-height:1.5}
+.chip{position:absolute;z-index:3;right:var(--gutter);top:92px;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:9px 10px 9px 18px;border-radius:999px;font:600 15px var(--body);box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
 .chip b{color:var(--wattle);font:800 18px var(--display);min-width:42px;text-align:right}
 .chip button{font:700 13px var(--body);background:var(--wattle);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .chip.finished{background:var(--wattle);color:var(--ink)}
@@ -59,21 +62,24 @@ h2{font-size:clamp(34px,4.8vw,70px);line-height:1.02;max-width:17ch}
 .block{max-width:calc(var(--max) + 2*var(--gutter));margin:0 auto;padding:clamp(72px,10vw,136px) var(--gutter)}
 .head{margin-bottom:clamp(32px,5vw,64px)}
 
-/* letterboxes */
-.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.boxes li{display:flex;flex-direction:column;align-items:flex-start}
-.boxes svg{width:min(100%,190px);height:auto;margin-bottom:8px;overflow:visible}
-.boxes .flag{transform-origin:147px 132px;transform:rotate(80deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.boxes li:hover .flag,.boxes li:focus-within .flag{transform:rotate(0)}
-.boxes h3{font-size:clamp(24px,2.3vw,32px);line-height:1;margin-bottom:8px}
-.boxes p{color:var(--mute);font-size:16px;line-height:1.55;max-width:26ch}
-.verge{height:16px;margin-top:10px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--gum) 0 44px,var(--gum2) 44px 88px)}
+/* service cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-bottom:26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(45,47,46,.55)}
+.pat{height:150px;margin-bottom:22px}
+.pat-stripes{background:repeating-linear-gradient(90deg,var(--gum) 0 28px,var(--gum2) 28px 56px)}
+.pat-chequer{background:conic-gradient(var(--gum) 25%,var(--gum2) 0 50%,var(--gum) 0 75%,var(--gum2) 0) 0 0/64px 64px}
+.pat-diamond{background:repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 20px,transparent 20px 40px),repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 20px,transparent 20px 40px),var(--gum2)}
+.pat-edge{background:repeating-linear-gradient(90deg,var(--gum) 0 28px,var(--gum2) 28px 56px);box-shadow:inset 0 0 0 14px #fff}
+.card h3{font-size:clamp(24px,2.2vw,30px);line-height:1;padding:0 24px;margin-bottom:10px}
+.card p{padding:0 24px;color:var(--mute);font-size:16px;line-height:1.55}
 
 /* service area */
 .area{background:var(--euc);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:clamp(72px,10vw,136px) var(--gutter)}
 .area-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .rings{width:100%;max-width:520px;height:auto;margin:0 auto;display:block}
-.arc-t{font:700 21px var(--body);fill:#fff;letter-spacing:.03em}
+.spin{font:700 15px var(--body);fill:#3f6a35;letter-spacing:.12em;transform-origin:280px 280px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .mid-t{font:800 19px var(--display);font-stretch:100%;fill:var(--ink)}
 .area-copy h2{margin-bottom:22px}
 .lede{font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin-bottom:16px;color:#3b413b}
@@ -133,25 +139,23 @@ h2{font-size:clamp(34px,4.8vw,70px);line-height:1.02;max-width:17ch}
 
 @media(max-width:960px){
   .bar nav{display:none}
-  .boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .area-in,.how-in{grid-template-columns:1fr}
   .ribbons{grid-template-columns:1fr}
   .ribbons li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 24px}
   .ribbons svg{width:110px}
   .ribbons h3,.ribbons p{flex:1 1 60%}
-  .intro{top:92px}
-  .scene{height:60%}
-  .lawnwrap{height:40%}
+  .chip{top:84px;right:auto;left:var(--gutter);max-width:calc(100% - 2*var(--gutter))}
 }
 @media(max-width:560px){
-  .boxes{grid-template-columns:1fr 1fr;gap:20px 14px}
+  .cards{grid-template-columns:1fr}
   .sub{display:none}
   .gallery .grid{grid-template-columns:1fr 1fr}
   .gallery .grid img:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
   .docket{padding:26px 20px 0}
   .dk-copy{margin:0 -20px;padding:10px 20px}
-  .chip{left:14px;right:14px;justify-content:space-between}
+  .sign{padding:20px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pen{animation:none;stroke-dashoffset:0}*{transition:none!important}.ribbons li:hover svg{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}.pen{animation:none;stroke-dashoffset:0}*{transition:none!important}.ribbons li:hover svg{animation:none}}
 .defs-only{position:absolute;width:0;height:0}
 @media(max-width:560px){.logo b{font-size:19px;white-space:nowrap}.logo small{display:none}.bar .btn{padding:10px 14px;font-size:14px;white-space:nowrap}.logo svg{width:36px;height:36px}}

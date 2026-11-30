@@ -13,15 +13,10 @@
   function rand(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   function drawCut() {
-    /* stripes that run toward a vanishing point, so the lawn reads as a front yard */
-    var vx = W / 2, vy = -H * 0.9, bw = Math.max(90, W / 9), n = Math.ceil(W / bw) + 6;
-    function xAt(k, y) { var bx = vx + k * bw; return vx + (bx - vx) * ((y - vy) / (H - vy)); }
+    var sw = Math.max(70, W / 12);
     cc.setTransform(dpr, 0, 0, dpr, 0, 0); cc.clearRect(0, 0, W, H);
-    for (var k = -n; k < n; k++) {
-      cc.fillStyle = (k & 1) ? '#5f8a47' : '#76a05a';
-      cc.beginPath(); cc.moveTo(xAt(k, 0), 0); cc.lineTo(xAt(k + 1, 0), 0); cc.lineTo(vx + (k + 1) * bw, H); cc.lineTo(vx + k * bw, H); cc.closePath(); cc.fill();
-    }
-    var g = cc.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(206,222,190,.45)'); g.addColorStop(.5, 'rgba(206,222,190,0)'); g.addColorStop(1, 'rgba(20,40,15,.18)');
+    for (var x = 0, k = 0; x < W; x += sw, k++) { cc.fillStyle = (k & 1) ? '#5f8a47' : '#76a05a'; cc.fillRect(x, 0, sw + 1, H); }
+    var g = cc.createRadialGradient(W / 2, H * 0.4, H * 0.2, W / 2, H * 0.4, Math.max(W, H) * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,30,10,.35)');
     cc.fillStyle = g; cc.fillRect(0, 0, W, H);
   }
 
@@ -46,7 +41,7 @@
 
   function size() {
     W = wrap.clientWidth; H = wrap.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    BR = W < 700 ? 30 : 38;
+    BR = W < 700 ? 34 : 46;
     [cut, cv].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); seen = new Uint8Array(cols * rows); seenCount = 0;
@@ -87,7 +82,7 @@
   all.addEventListener('click', finish);
 
   function demo() {
-    var y0 = H * 0.2, rowsY = [y0, y0 + BR * 1.7, y0 + BR * 3.4], pts = [];
+    var y0 = H * 0.3, rowsY = [y0, y0 + BR * 1.7, y0 + BR * 3.4], pts = [];
     rowsY.forEach(function (y, i) { var xa = i % 2 ? W + 40 : -40, xb = i % 2 ? -40 : W + 40; pts.push([xa, y], [xb, y]); });
     var seg = 0, t0 = null, speed = 1500, from = pts[0], to = pts[1], prev = null;
     demoRunning = true; mower.style.opacity = 1;
@@ -98,7 +93,7 @@
       var x = from[0] + (to[0] - from[0]) * f, y = from[1] + (to[1] - from[1]) * f;
       if (prev) cutLine(prev[0], prev[1], x, y);
       prev = [x, y];
-      mower.style.transform = 'translate(' + (x - 36) + 'px,' + (y - 22) + 'px) scaleX(' + (to[0] > from[0] ? 1 : -1) + ')';
+      mower.style.transform = 'translate(' + (x - 46) + 'px,' + (y - 36) + 'px) scaleX(' + (to[0] > from[0] ? -1 : 1) + ')';
       if (f >= 1) {
         seg += 2; if (seg >= pts.length - 1) { demoRunning = false; mower.style.opacity = 0; return; }
         from = pts[seg]; to = pts[seg + 1]; t0 = ts; prev = null;
